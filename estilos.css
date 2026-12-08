@@ -1,0 +1,170 @@
+
+:root {
+    --color-principal: #5b3025;
+    --color-secundario: #a65f43;
+    --color-fondo: #fff8f0;
+    --color-crema: #f4e3cf;
+    --color-texto: #38251e;
+    --color-blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+
+.navbar {
+    background-color: var(--color-principal) !important;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-blanco) !important;
+}
+
+.nav-link {
+    color: var(--color-blanco) !important;
+    margin-left: 12px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #f3c89f !important;
+}
+
+#inicio {
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+    background-color: var(--color-crema);
+    max-width: 100%;
+}
+
+#inicio h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--color-principal);
+    margin-bottom: 20px;
+}
+
+#inicio p {
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.btn-dark {
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+    padding: 12px 28px;
+    border-radius: 25px;
+}
+
+.btn-dark:hover {
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+}
+
+section {
+    scroll-margin-top: 75px;
+}
+
+section h2 {
+    color: var(--color-principal);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#menu,
+#sellos,
+#cupones,
+#carrito,
+#contacto {
+    padding-top: 65px !important;
+    padding-bottom: 65px !important;
+}
+
+
+.card {
+    border: none;
+    border-radius: 15px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.13);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-title {
+    color: var(--color-secundario);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+#sellos,
+#cupones {
+    background-color: var(--color-crema);
+    border-radius: 12px;
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+}
+
+#carrito,
+#contacto {
+    text-align: center;
+}
+
+
+footer {
+    background-color: var(--color-principal) !important;
+    color: var(--color-blanco);
+    padding: 30px 15px !important;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+
+    #inicio h1 {
+        font-size: 2.2rem;
+    }
+
+    #inicio p {
+        font-size: 1rem;
+    }
+
+    .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+    }
+
+    section h2 {
+        font-size: 1.6rem;
+    }
+}
