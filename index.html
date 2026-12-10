@@ -69,6 +69,10 @@
                         <div class="card-body">
                             <h3 class="card-title">Alfajor clásico</h3>
                             <p>Dulce de leche con cobertura de chocolate.</p>
+                            <p class="precio">Bs 8</p>
+                            <button class="btn btn-dark btn-agregar" data-agregar="1">
+                                Agregar al carrito
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -78,6 +82,10 @@
                         <div class="card-body">
                             <h3 class="card-title">Alfajor blanco</h3>
                             <p>Relleno cremoso con cobertura de chocolate blanco.</p>
+                            <p class="precio">Bs 9</p>
+                            <button class="btn btn-dark btn-agregar" data-agregar="2">
+                                Agregar al carrito
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -87,6 +95,10 @@
                         <div class="card-body">
                             <h3 class="card-title">Alfajor de maicena</h3>
                             <p>Masa suave, dulce de leche y coco rallado.</p>
+                            <p class="precio">Bs 7</p>
+                            <button class="btn btn-dark btn-agregar" data-agregar="3">
+                                Agregar al carrito
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -96,6 +108,10 @@
                         <div class="card-body">
                             <h3 class="card-title">Alfajor especial</h3>
                             <p>Una variedad especial para descubrir nuevos sabores.</p>
+                            <p class="precio">Bs 10</p>
+                            <button class="btn btn-dark btn-agregar" data-agregar="4">
+                                Agregar al carrito
+                            </button>
                         </div>
                     </div>
                 </article>
@@ -103,23 +119,60 @@
         </section>
 
 
+        
         <section id="sellos" class="container py-5">
-            <h2>Mis sellos</h2>
-            <p>Acumula sellos digitales al comprar diferentes variedades
-                de alfajores y avanza hacia nuevas recompensas.</p>
+          <h2>Mis sellos</h2>
+
+          <p>Acumula un sello por cada alfajor comprado y confirmado.</p>
+ 
+          <div class="card p-4">
+            <h4>Sellos acumulados:</h4>
+
+            <h2 id="total-sellos" class="text-success">0</h2>
+
+            <p id="mensaje-sellos" role="status"></p>
+          </div>
         </section>
 
 
         <section id="cupones" class="container py-5">
-            <h2>Mis cupones</h2>
-            <p>Canjea tus sellos acumulados por cupones de descuento
-                para tus próximas compras.</p>
+           <h2>Mis cupones</h2>
+
+           <p>Canjea 8 sellos por un cupón de descuento del 10 %.</p>
+
+           <button id="canjear-cupon" class="btn btn-dark">
+              Canjear 8 sellos
+            </button>
+
+           <p id="mensaje-cupon" class="mt-3" role="status"></p>
+
+            <div id="lista-cupones" class="mt-3">
+             <p>Aún no tienes cupones.</p>
+            </div>
         </section>
+
 
  
         <section id="carrito" class="container py-5">
-            <h2>Carrito de compras</h2>
-            <p>Revisa los alfajores seleccionados y prepara tu pedido.</p>
+           <h2>Mi carrito de compras</h2>
+
+               <p>Productos en el carrito:
+                     <strong id="contador-carrito">0</strong>
+               </p>
+
+               <div id="lista-carrito">
+                    <p>Tu carrito está vacío.</p>
+               </div>
+
+              <h4 class="mt-3">
+                  Total: <span id="total-carrito">Bs 0.00</span>
+              </h4>
+
+                  <button id="confirmar-pedido" class="btn btn-success mt-3">
+                      Confirmar pedido
+                </button>
+
+            <p id="mensaje-carrito" class="mt-3" role="status"></p>
         </section>
 
 

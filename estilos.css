@@ -168,3 +168,92 @@ footer p {
         font-size: 1.6rem;
     }
 }
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Imágenes y elementos adaptables */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mejorar la presentación de los productos */
+#menu .card {
+    height: 100%;
+    min-height: 180px;
+}
+
+#menu .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Adaptación para tablets y celulares */
+@media (max-width: 768px) {
+
+    #inicio {
+        padding: 65px 20px !important;
+    }
+
+    #inicio h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    #inicio p {
+        font-size: 1rem;
+    }
+
+    section {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    #menu .card {
+        margin-bottom: 10px;
+    }
+
+    .navbar {
+        padding: 10px 12px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .nav-link {
+        padding: 10px 0;
+    }
+
+    footer {
+        font-size: 0.9rem;
+    }
+
+    button, .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+/* Adaptación para celulares pequeños */
+@media (max-width: 480px) {
+
+    #inicio h1 {
+        font-size: 1.7rem;
+    }
+
+    section h2 {
+        font-size: 1.4rem;
+    }
+
+    #menu .card-body {
+        padding: 18px;
+    }
+
+    footer {
+        padding: 25px 12px !important;
+    }
+}
