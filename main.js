@@ -1,343 +1,265 @@
-const productos = [
-    {
-        id: 1,
-        nombre: "Alfajor clásico",
-        precio: 8
-    },
-    {
-        id: 2,
-        nombre: "Alfajor blanco",
-        precio: 9
-    },
-    {
-        id: 3,
-        nombre: "Alfajor de maicena",
-        precio: 7
-    },
-    {
-        id: 4,
-        nombre: "Alfajor especial",
-        precio: 10
-    }
-];
+// Catálogo de productos y sus precios
+const productos = {
+  clasico: { nombre: "Alfajor clásico", precio: 8 },
+  blanco: { nombre: "Alfajor blanco", precio: 9 },
+  maicena: { nombre: "Alfajor de maicena", precio: 7 },
+  especial: { nombre: "Alfajor especial", precio: 10 }
+};
 
+// Datos principales de la tienda
 let carrito = [];
-
-let totalSellos = 0;
-
+let sellos = 0;
 let cupones = [];
+let descuentoActivo = false;
 
-
-const listaCarrito = document.getElementById("lista-carrito");
+// Elementos de la página
+const listaCarrito = document.getElementById("contenido-carrito");
 const contadorCarrito = document.getElementById("contador-carrito");
+const subtotalCarrito = document.getElementById("subtotal-carrito");
+const descuentoCarrito = document.getElementById("descuento-carrito");
 const totalCarrito = document.getElementById("total-carrito");
-const mensajeCarrito = document.getElementById("mensaje-carrito");
-const botonConfirmar = document.getElementById("confirmar-pedido");
 
-const elementoSellos = document.getElementById("total-sellos");
-const mensajeSellos = document.getElementById("mensaje-sellos");
-const botonCanjear = document.getElementById("canjear-cupon");
-const mensajeCupon = document.getElementById("mensaje-cupon");
-const listaCupones = document.getElementById("lista-cupones");
-
-
-document.querySelectorAll("[data-agregar]").forEach(boton => {
-
-    boton.addEventListener("click", () => {
-
-        const idProducto = Number(boton.dataset.agregar);
-
-        const producto = productos.find(p => p.id === idProducto);
-
-        if (!producto) return;
-
-        const productoExistente = carrito.find(p => p.id === idProducto);
-
-        if (productoExistente) {
-
-            productoExistente.cantidad++;
-
-        } else {
-
-            carrito.push({
-                id: producto.id,
-                nombre: producto.nombre,
-                precio: producto.precio,
-                cantidad: 1
-            });
-
-        }
-
-        mensajeCarrito.textContent =
-            producto.nombre + " agregado al carrito.";
-
-        mensajeCarrito.className = "mt-3 text-success";
-
-        actualizarCarrito();
-
+// Agregar un producto al carrito
+document.querySelectorAll(".add-button").forEach(function(boton) {
+  boton.addEventListener("click", function() {
+    const id = boton.dataset.producto;
+    const productoEncontrado = carrito.find(function(item) {
+      return item.id === id;
     });
 
-});
-
-
-
-function actualizarCarrito() {
-
-    listaCarrito.innerHTML = "";
-
-    if (carrito.length === 0) {
-
-        listaCarrito.innerHTML = "<p>Tu carrito está vacío.</p>";
-
+    if (productoEncontrado) {
+      productoEncontrado.cantidad++;
     } else {
-
-        carrito.forEach(producto => {
-
-            const subtotal = producto.precio * producto.cantidad;
-
-            const elemento = document.createElement("div");
-
-            elemento.className =
-                "d-flex flex-wrap justify-content-between align-items-center border-bottom py-3 gap-2";
-
-            elemento.innerHTML = `
-                <div>
-                    <strong>${producto.nombre}</strong>
-
-                    <p class="mb-0">
-                        Bs ${producto.precio.toFixed(2)} x ${producto.cantidad}
-                    </p>
-
-                    <small>
-                        Subtotal: Bs ${subtotal.toFixed(2)}
-                    </small>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-
-                    <button class="btn btn-outline-secondary btn-sm"
-                        data-accion="restar" data-id="${producto.id}">
-                        -
-                    </button>
-
-                    <span>${producto.cantidad}</span>
-
-                    <button class="btn btn-outline-secondary btn-sm"
-                        data-accion="sumar" data-id="${producto.id}">
-                        +
-                    </button>
-
-                    <button class="btn btn-danger btn-sm"
-                        data-accion="eliminar" data-id="${producto.id}">
-                        Eliminar
-                    </button>
-
-                </div>
-            `;
-
-            listaCarrito.appendChild(elemento);
-
-        });
-
+      carrito.push({
+        id: id,
+        nombre: productos[id].nombre,
+        precio: productos[id].precio,
+        cantidad: 1
+      });
     }
-
-
-    const cantidadTotal = carrito.reduce(
-        (suma, producto) => suma + producto.cantidad, 0
-    );
-
-
-    const importeTotal = carrito.reduce(
-        (suma, producto) =>
-            suma + producto.precio * producto.cantidad, 0
-    );
-
-    contadorCarrito.textContent = cantidadTotal;
-
-    totalCarrito.textContent = "Bs " + importeTotal.toFixed(2);
-
-}
-
-
-
-listaCarrito.addEventListener("click", evento => {
-
-    const boton = evento.target.closest("button[data-accion]");
-
-    if (!boton) return;
-
-    const idProducto = Number(boton.dataset.id);
-
-    const accion = boton.dataset.accion;
-
-    const producto = carrito.find(p => p.id === idProducto);
-
-    if (!producto) return;
-
-    if (accion === "sumar") {
-
-        producto.cantidad++;
-
-    } else if (accion === "restar") {
-
-        producto.cantidad--;
-
-        if (producto.cantidad <= 0) {
-
-            carrito = carrito.filter(p => p.id !== idProducto);
-
-        }
-
-    } else if (accion === "eliminar") {
-
-        carrito = carrito.filter(p => p.id !== idProducto);
-
-    }
-
-    mensajeCarrito.textContent = "";
 
     actualizarCarrito();
-
+  });
 });
 
+// Mostrar los productos y calcular los importes
+function actualizarCarrito() {
+  listaCarrito.innerHTML = "";
+  let cantidadTotal = 0;
+  let subtotal = 0;
 
+  if (carrito.length === 0) {
+    listaCarrito.innerHTML = '<p class="empty-cart">Todavía no agregaste alfajores. ¡Elige tus favoritos del menú!</p>';
+  }
 
-botonConfirmar.addEventListener("click", () => {
+  carrito.forEach(function(item) {
+    const totalProducto = item.precio * item.cantidad;
+    cantidadTotal += item.cantidad;
+    subtotal += totalProducto;
 
+    const fila = document.createElement("div");
+    fila.className = "cart-item";
+    fila.innerHTML = `
+      <div class="cart-item-name">${item.nombre}<small>Bs ${item.precio} c/u</small></div>
+      <div class="quantity-control">
+        <button type="button" class="restar" aria-label="Restar">−</button>
+        <span>${item.cantidad}</span>
+        <button type="button" class="sumar" aria-label="Sumar">+</button>
+        <button type="button" class="remove-item" aria-label="Eliminar">×</button>
+      </div>
+      <strong>Bs ${totalProducto}</strong>
+    `;
 
-    if (carrito.length === 0) {
-
-        mensajeCarrito.textContent =
-            "No puedes confirmar un pedido porque el carrito está vacío.";
-
-        mensajeCarrito.className = "mt-3 text-danger";
-
-        return;
-
-    }
-
-    const total = carrito.reduce(
-        (suma, producto) =>
-            suma + producto.precio * producto.cantidad, 0
-    );
-
-
-    const sellosGanados = carrito.reduce(
-        (suma, producto) => suma + producto.cantidad, 0
-    );
-
-
-    totalSellos += sellosGanados;
-
-
-    actualizarSellos();
-
-
-    mensajeCarrito.textContent =
-        "¡Pedido confirmado! Total: Bs " + total.toFixed(2) +
-        ". Has ganado " + sellosGanados + " sellos.";
-
-    mensajeCarrito.className = "mt-3 text-success";
-
-
-    mensajeSellos.textContent =
-        "¡Has ganado " + sellosGanados +
-        " sellos por tu compra!";
-
-    mensajeSellos.className = "text-success";
-
-
-    carrito = [];
-
-    actualizarCarrito();
-
-});
-
-
-function actualizarSellos() {
-
-    elementoSellos.textContent = totalSellos;
-
-}
-
-
-function actualizarCupones() {
-
-    listaCupones.innerHTML = "";
-
-    if (cupones.length === 0) {
-
-        listaCupones.innerHTML = "<p>Aún no tienes cupones.</p>";
-
-        return;
-
-    }
-
-    cupones.forEach(cupon => {
-
-        const elemento = document.createElement("div");
-
-        elemento.className = "alert alert-success";
-
-        elemento.textContent =
-            "Cupón generado: " + cupon.codigo +
-            " - Descuento del " + cupon.descuento + "%";
-
-        listaCupones.appendChild(elemento);
-
+    fila.querySelector(".restar").addEventListener("click", function() {
+      cambiarCantidad(item.id, -1);
+    });
+    fila.querySelector(".sumar").addEventListener("click", function() {
+      cambiarCantidad(item.id, 1);
+    });
+    fila.querySelector(".remove-item").addEventListener("click", function() {
+      eliminarProducto(item.id);
     });
 
+    listaCarrito.appendChild(fila);
+  });
+
+  const descuento = descuentoActivo ? subtotal * 0.10 : 0;
+  contadorCarrito.textContent = cantidadTotal;
+  subtotalCarrito.textContent = "Bs " + subtotal.toFixed(2);
+  descuentoCarrito.textContent = "Bs " + descuento.toFixed(2);
+  totalCarrito.textContent = "Bs " + (subtotal - descuento).toFixed(2);
 }
 
+// Cambiar la cantidad de un producto
+function cambiarCantidad(id, cambio) {
+  const producto = carrito.find(function(item) {
+    return item.id === id;
+  });
 
+  if (producto) {
+    producto.cantidad += cambio;
 
-botonCanjear.addEventListener("click", () => {
-
-    if (totalSellos < 8) {
-
-        mensajeCupon.textContent =
-            "No tienes suficientes sellos. Necesitas 8 para canjear.";
-
-        mensajeCupon.className = "mt-3 text-danger";
-
-        return;
-
+    if (producto.cantidad <= 0) {
+      eliminarProducto(id);
+    } else {
+      actualizarCarrito();
     }
+  }
+}
 
-    totalSellos -= 8;
+// Eliminar un producto del carrito
+function eliminarProducto(id) {
+  carrito = carrito.filter(function(item) {
+    return item.id !== id;
+  });
+  actualizarCarrito();
+}
 
-   
-    const nuevoCupon = {
-
-        codigo: "ALFA10-" + Date.now(),
-
-        descuento: 10
-
-    };
-
-
-    cupones.push(nuevoCupon);
-
-
-    mensajeCupon.textContent =
-        "¡Canje realizado correctamente! Has obtenido un 10% de descuento.";
-
-    mensajeCupon.className = "mt-3 text-success";
-
-
-    actualizarSellos();
-
-    actualizarCupones();
-
+// Vaciar el carrito
+document.getElementById("vaciar-carrito").addEventListener("click", function() {
+  carrito = [];
+  actualizarCarrito();
 });
 
+// Confirmar pedido y entregar sellos
+document.getElementById("formulario-pedido").addEventListener("submit", function(evento) {
+  evento.preventDefault();
 
+  const nombre = document.getElementById("nombre-cliente").value.trim();
+  const telefono = document.getElementById("telefono-cliente").value.trim();
+  const direccion = document.getElementById("direccion-cliente").value.trim();
+  const mensaje = document.getElementById("mensaje-pedido");
+
+  if (carrito.length === 0) {
+    mensaje.textContent = "Agrega al menos un alfajor antes de confirmar tu pedido.";
+    return;
+  }
+
+  if (nombre.length < 3 || telefono.length < 7 || direccion.length < 5) {
+    mensaje.textContent = "Revisa tus datos. Completa nombre, teléfono y dirección correctamente.";
+    return;
+  }
+
+  let alfajoresComprados = 0;
+  carrito.forEach(function(item) {
+    alfajoresComprados += item.cantidad;
+  });
+
+  const total = totalCarrito.textContent;
+  sellos += alfajoresComprados;
+  mensaje.textContent = "¡Gracias, " + nombre + "! Tu pedido por " + total + " fue confirmado. Ganaste " + alfajoresComprados + " sello(s).";
+
+  carrito = [];
+  if (descuentoActivo && cupones.length > 0) {
+    cupones.shift();
+  }
+  descuentoActivo = false;
+  document.getElementById("formulario-pedido").reset();
+  actualizarCarrito();
+  actualizarSellos();
+  actualizarCupones();
+});
+
+// Actualizar la tarjeta de sellos
+function actualizarSellos() {
+  const sellosMostrados = sellos % 8;
+  const totalSellos = document.getElementById("total-sellos");
+  const cuadricula = document.getElementById("cuadricula-sellos");
+  const mensaje = document.getElementById("mensaje-sellos");
+
+  totalSellos.textContent = sellosMostrados + " / 8";
+  cuadricula.innerHTML = "";
+
+  for (let i = 0; i < 8; i++) {
+    const sello = document.createElement("span");
+    sello.textContent = "✦";
+    if (i < sellosMostrados) {
+      sello.classList.add("active");
+    }
+    cuadricula.appendChild(sello);
+  }
+
+  if (sellosMostrados === 0 && sellos >= 8) {
+    mensaje.textContent = "¡Ya completaste una tarjeta! Puedes canjear tus sellos.";
+  } else {
+    mensaje.textContent = "Te faltan " + (8 - sellosMostrados) + " sello(s) para completar tu tarjeta.";
+  }
+}
+
+// Canjear ocho sellos por un cupón
+document.getElementById("canjear-cupon").addEventListener("click", function() {
+  const mensaje = document.getElementById("mensaje-cupon");
+
+  if (sellos < 8) {
+    mensaje.textContent = "Todavía no tienes 8 sellos. ¡Sigue disfrutando nuestros alfajores!";
+    return;
+  }
+
+  sellos -= 8;
+  const codigo = "DULCE10-" + (cupones.length + 1);
+  cupones.push(codigo);
+  mensaje.textContent = "¡Canje exitoso! Tu cupón " + codigo + " está disponible.";
+  actualizarSellos();
+  actualizarCupones();
+});
+
+// Mostrar los cupones disponibles
+function actualizarCupones() {
+  const lista = document.getElementById("lista-cupones");
+  lista.innerHTML = "";
+
+  if (cupones.length === 0) {
+    lista.innerHTML = '<p class="empty-cart">Todavía no tienes cupones. ¡Sigue juntando sellos!</p>';
+    return;
+  }
+
+  cupones.forEach(function(codigo) {
+    const cupon = document.createElement("div");
+    cupon.className = "coupon-code";
+    cupon.innerHTML = "<span>" + codigo + "</span><small>10% de descuento</small><button type=\"button\" class=\"apply-coupon\">Aplicar</button>";
+    cupon.querySelector(".apply-coupon").addEventListener("click", function() {
+      if (carrito.length === 0) {
+        document.getElementById("mensaje-cupon").textContent = "Agrega productos al carrito antes de aplicar el cupón.";
+        return;
+      }
+      descuentoActivo = true;
+      document.getElementById("mensaje-cupon").textContent = "Cupón aplicado. El descuento se verá en tu carrito.";
+      actualizarCarrito();
+    });
+    lista.appendChild(cupon);
+  });
+}
+
+// Aplicar el cupón disponible al siguiente pedido
+// Para esta versión académica, el primer cupón se aplica automáticamente.
+function aplicarCuponDisponible() {
+  if (cupones.length > 0) {
+    cupones.shift();
+    descuentoActivo = true;
+    actualizarCupones();
+    actualizarCarrito();
+  }
+}
+
+// Contacto: validar y mostrar confirmación
+document.getElementById("formulario-contacto").addEventListener("submit", function(evento) {
+  evento.preventDefault();
+
+  const nombre = document.getElementById("contacto-nombre").value.trim();
+  const email = document.getElementById("contacto-email").value.trim();
+  const mensaje = document.getElementById("contacto-mensaje").value.trim();
+  const respuesta = document.getElementById("mensaje-contacto");
+
+  if (nombre.length < 3 || !email.includes("@") || mensaje.length < 5) {
+    respuesta.textContent = "Por favor, revisa los datos y escribe un mensaje válido.";
+    return;
+  }
+
+  respuesta.textContent = "¡Gracias, " + nombre + "! Tu mensaje fue registrado en esta demostración.";
+  document.getElementById("formulario-contacto").reset();
+});
+
+// Inicializar la página
 actualizarCarrito();
-
 actualizarSellos();
-
 actualizarCupones();
-
-console.log("T04: Carrito de compras iniciado correctamente.");
-
-console.log("T05: Sistema de sellos y cupones iniciado correctamente.");

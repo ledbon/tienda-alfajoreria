@@ -1,198 +1,137 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alfajorería | Un dulce momento</title>
-
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alfajores artesanales preparados con cariño.">
+  <title>Dulce Encanto | Alfajores artesanales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" href="#inicio">Alfajorería</a>
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio"><span class="brand-mark">✦</span> Dulce Encanto</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sellos">Mis sellos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cupones">Cupones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="cart-link" href="#carrito">Mi carrito <span id="contador-carrito">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-                <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#menuNavegacion">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="menuNavegacion">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#inicio">Inicio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#menu">Menú</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#sellos">Mis sellos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#cupones">Cupones</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#carrito">Carrito</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#contacto">Contacto</a>
-                        </li>
-                    </ul>
-                </div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <span class="eyebrow">HECHOS CON AMOR, DISFRUTADOS CON CALMA</span>
+            <h1>Pequeños momentos,<br><span>grandes dulzuras.</span></h1>
+            <p class="hero-text">Alfajores artesanales preparados para convertir cualquier día en una ocasión especial. Elige tu favorito y déjate tentar.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary-custom" href="#menu">Descubrir el menú <span>→</span></a>
+              <a class="btn btn-outline-custom" href="#sellos">Conocer beneficios</a>
             </div>
-        </nav>
-    </header>
-
-    <main>
-
-
-        <section id="inicio" class="container py-5 text-center">
-            <h1>Un alfajor para cada antojo</h1>
-            <p>Descubre nuestras variedades, disfruta nuevos sabores
-                y acumula sellos para conseguir descuentos.</p>
-            <a href="#menu" class="btn btn-dark">Ver menú</a>
-        </section>
-
-
-        <section id="menu" class="container py-5">
-            <h2 class="text-center mb-4">Nuestro menú</h2>
-
-            <div class="row g-4">
-                <article class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title">Alfajor clásico</h3>
-                            <p>Dulce de leche con cobertura de chocolate.</p>
-                            <p class="precio">Bs 8</p>
-                            <button class="btn btn-dark btn-agregar" data-agregar="1">
-                                Agregar al carrito
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title">Alfajor blanco</h3>
-                            <p>Relleno cremoso con cobertura de chocolate blanco.</p>
-                            <p class="precio">Bs 9</p>
-                            <button class="btn btn-dark btn-agregar" data-agregar="2">
-                                Agregar al carrito
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title">Alfajor de maicena</h3>
-                            <p>Masa suave, dulce de leche y coco rallado.</p>
-                            <p class="precio">Bs 7</p>
-                            <button class="btn btn-dark btn-agregar" data-agregar="3">
-                                Agregar al carrito
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h3 class="card-title">Alfajor especial</h3>
-                            <p>Una variedad especial para descubrir nuevos sabores.</p>
-                            <p class="precio">Bs 10</p>
-                            <button class="btn btn-dark btn-agregar" data-agregar="4">
-                                Agregar al carrito
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-
-        
-        <section id="sellos" class="container py-5">
-          <h2>Mis sellos</h2>
-
-          <p>Acumula un sello por cada alfajor comprado y confirmado.</p>
- 
-          <div class="card p-4">
-            <h4>Sellos acumulados:</h4>
-
-            <h2 id="total-sellos" class="text-success">0</h2>
-
-            <p id="mensaje-sellos" role="status"></p>
+            <div class="hero-note"><span>✦</span> Elaboración artesanal · Ingredientes seleccionados</div>
           </div>
-        </section>
-
-
-        <section id="cupones" class="container py-5">
-           <h2>Mis cupones</h2>
-
-           <p>Canjea 8 sellos por un cupón de descuento del 10 %.</p>
-
-           <button id="canjear-cupon" class="btn btn-dark">
-              Canjear 8 sellos
-            </button>
-
-           <p id="mensaje-cupon" class="mt-3" role="status"></p>
-
-            <div id="lista-cupones" class="mt-3">
-             <p>Aún no tienes cupones.</p>
+          <div class="col-lg-6">
+            <div class="hero-art">
+              <div class="hero-circle"></div><div class="hero-cookie cookie-one">🍪</div><div class="hero-cookie cookie-two">🤎</div>
+              <div class="hero-sticker">UN BOCADO<br>DE FELICIDAD</div><div class="hero-caption">Dulzura que<br>se comparte.</div>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="benefits-strip"><div class="container"><div class="row g-3 text-center">
+      <div class="col-12 col-md-4"><span>♡</span> Preparados con dedicación</div>
+      <div class="col-12 col-md-4"><span>✦</span> Variedades para cada gusto</div>
+      <div class="col-12 col-md-4"><span>♧</span> Premios para nuestros clientes</div>
+    </div></div></section>
 
- 
-        <section id="carrito" class="container py-5">
-           <h2>Mi carrito de compras</h2>
+    <section class="section-space" id="menu">
+      <div class="container">
+        <div class="section-heading text-center"><span class="eyebrow">NUESTROS FAVORITOS</span><h2>Un menú para <span>enamorarse</span></h2><p>Elaborados para disfrutar uno… y querer otro.</p></div>
+        <div class="row g-4" id="lista-productos">
+          <div class="col-12 col-sm-6 col-lg-3"><article class="product-card">
+            <div class="product-art art-classic"><img src="imagenes/alfajor_clasico.jpg" alt="Alfajor clásico"></div>
+            <div class="product-info"><span class="product-tag">El favorito</span><h3>Alfajor clásico</h3><p>Dos tapas suaves, dulce de leche y un baño delicado.</p><div class="product-bottom"><strong>Bs 8</strong><button class="add-button" data-producto="clasico">Agregar +</button></div></div>
+          </article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="product-card">
+            <div class="product-art art-white"><img src="imagenes/alfajor_blanco.jpg" alt="Alfajor blanco"></div>
+            <div class="product-info"><span class="product-tag">Dulce tentación</span><h3>Alfajor blanco</h3><p>Relleno cremoso con una cobertura de chocolate blanco.</p><div class="product-bottom"><strong>Bs 9</strong><button class="add-button" data-producto="blanco">Agregar +</button></div></div>
+          </article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="product-card">
+            <div class="product-art art-maicena"><img src="imagenes/alfajor_maicena.jpg" alt="Alfajor de maicena"></div>
+            <div class="product-info"><span class="product-tag">Un clásico de casa</span><h3>Alfajor de maicena</h3><p>Tapas delicadas, dulce de leche y coco rallado.</p><div class="product-bottom"><strong>Bs 7</strong><button class="add-button" data-producto="maicena">Agregar +</button></div></div>
+          </article></div>
+          <div class="col-12 col-sm-6 col-lg-3"><article class="product-card">
+            <div class="product-art art-special"><img src="imagenes/alfajor_especial.jpg" alt="Alfajor especial"></div>
+            <div class="product-info"><span class="product-tag">Para darse un gusto</span><h3>Alfajor especial</h3><p>Una versión intensa con doble baño de chocolate.</p><div class="product-bottom"><strong>Bs 10</strong><button class="add-button" data-producto="especial">Agregar +</button></div></div>
+          </article></div>
+        </div>
+      </div>
+    </section>
 
-               <p>Productos en el carrito:
-                     <strong id="contador-carrito">0</strong>
-               </p>
+    <section class="order-section section-space" id="carrito"><div class="container"><div class="row g-5 align-items-start">
+      <div class="col-lg-7"><span class="eyebrow">TU SELECCIÓN</span><h2>Tu carrito <span>dulce</span></h2><p class="section-intro">Revisa tus alfajores antes de confirmar el pedido.</p>
+        <div class="cart-panel">
+          <div class="cart-head"><span>Producto</span><span>Cantidad</span><span>Total</span></div>
+          <div id="contenido-carrito"><p class="empty-cart">Todavía no agregaste alfajores. ¡Elige tus favoritos del menú!</p></div>
+          <div class="cart-total"><span>Subtotal</span><strong id="subtotal-carrito">Bs 0</strong></div>
+          <div class="cart-total discount-row"><span>Descuento</span><strong id="descuento-carrito">Bs 0</strong></div>
+          <div class="cart-grand-total"><span>Total a pagar</span><strong id="total-carrito">Bs 0</strong></div>
+          <button class="btn btn-primary-custom w-100 mt-3" id="vaciar-carrito">Vaciar carrito</button>
+        </div>
+      </div>
+      <div class="col-lg-5"><div class="checkout-card"><span class="eyebrow">CASI LISTO</span><h3>Datos del pedido</h3>
+        <form id="formulario-pedido">
+          <label for="nombre-cliente">Nombre completo</label><input class="form-control" type="text" id="nombre-cliente" placeholder="Tu nombre" required>
+          <label for="telefono-cliente">Teléfono</label><input class="form-control" type="tel" id="telefono-cliente" placeholder="Ej. 70000000" required>
+          <label for="direccion-cliente">Dirección de entrega</label><textarea class="form-control" id="direccion-cliente" rows="2" placeholder="Zona, calle y número" required></textarea>
+          <label for="nota-pedido">Nota (opcional)</label><textarea class="form-control" id="nota-pedido" rows="2" placeholder="Alguna indicación para tu pedido"></textarea>
+          <button class="btn btn-primary-custom w-100 mt-3" type="submit">Confirmar pedido</button><p class="form-message" id="mensaje-pedido" role="status"></p>
+        </form>
+        <p class="demo-note">Demostración académica: el pedido se confirma en esta página y no realiza un cobro real.</p>
+      </div></div>
+    </div></div></section>
 
-               <div id="lista-carrito">
-                    <p>Tu carrito está vacío.</p>
-               </div>
+    <section class="loyalty-section section-space" id="sellos"><div class="container"><div class="row align-items-center g-5">
+      <div class="col-lg-6"><span class="eyebrow">UN PREMIO POR CADA ANTOJO</span><h2>Cada compra te acerca<br>a una <span>recompensa.</span></h2><p class="section-intro">Por cada alfajor que compres, ganas un sello. Junta ocho y canjéalos por un cupón de descuento.</p>
+        <div class="stamp-progress"><div class="stamp-top"><strong>Mis sellos</strong><span id="total-sellos">0 / 8</span></div><div class="stamp-grid" id="cuadricula-sellos"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div><p id="mensaje-sellos">Realiza tu primera compra para comenzar a juntar sellos.</p></div>
+      </div>
+      <div class="col-lg-6"><div class="loyalty-art"><div class="loyalty-big">8</div><div class="loyalty-copy">SELLOS<br><strong>= 10% OFF</strong></div><div class="loyalty-cookie">🍪</div></div></div>
+    </div></div></section>
 
-              <h4 class="mt-3">
-                  Total: <span id="total-carrito">Bs 0.00</span>
-              </h4>
+    <section class="coupon-section section-space" id="cupones"><div class="container">
+      <div class="coupon-card"><div class="coupon-decoration">✦</div><div><span class="eyebrow">UN DETALLE PARA TI</span><h2>Tu próxima compra<br>puede ser <span>más dulce.</span></h2><p>Canjea 8 sellos acumulados y recibe un cupón del 10% de descuento para tu siguiente pedido.</p><button class="btn btn-light-custom" id="canjear-cupon">Canjear 8 sellos</button><p class="form-message coupon-message" id="mensaje-cupon" role="status"></p></div><div class="coupon-ticket"><span>UN REGALO</span><strong>10%</strong><b>DE DESCUENTO</b><small>PARA TI ♡</small></div></div>
+      <div class="coupons-list-wrap"><h3>Mis cupones disponibles</h3><div id="lista-cupones"><p class="empty-cart">Todavía no tienes cupones. ¡Sigue juntando sellos!</p></div></div>
+    </div></section>
 
-                  <button id="confirmar-pedido" class="btn btn-success mt-3">
-                      Confirmar pedido
-                </button>
-
-            <p id="mensaje-carrito" class="mt-3" role="status"></p>
-        </section>
-
-
-        <section id="contacto" class="container py-5">
-            <h2>Contacto</h2>
-            <p>Gracias por elegir nuestra alfajorería.</p>
-            <p>Contáctanos para realizar tus consultas y pedidos.</p>
-        </section>
-
-    </main>
-
-
-    <footer class="bg-dark text-white text-center p-4">
-        <p>Alfajorería - Tienda de alfajores</p>
-        <p>Integrante: Agreda Sanchez Emiliano Ivanof</p>
-        <p>Todos los derechos reservados.</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="main.js"></script>
-
+    <section class="contact-section section-space" id="contacto"><div class="container"><div class="row g-5">
+      <div class="col-lg-5"><span class="eyebrow">ESTAMOS PARA TI</span><h2>¿Hablamos de <span>algo dulce?</span></h2><p class="section-intro">¿Tienes alguna consulta o quieres hacer una sugerencia? Escríbenos.</p>
+        <div class="contact-detail"><span>✉</span><div><strong>Correo</strong><p>hola@dulceencanto.com</p></div></div><div class="contact-detail"><span>⌖</span><div><strong>Atención</strong><p>Pedidos y consultas en línea</p></div></div>
+      </div>
+      <div class="col-lg-7"><form class="contact-form" id="formulario-contacto"><div class="row g-3">
+        <div class="col-md-6"><label for="contacto-nombre">Nombre</label><input class="form-control" id="contacto-nombre" type="text" placeholder="Tu nombre" required></div>
+        <div class="col-md-6"><label for="contacto-email">Correo electrónico</label><input class="form-control" id="contacto-email" type="email" placeholder="tucorreo@ejemplo.com" required></div>
+        <div class="col-12"><label for="contacto-mensaje">Mensaje</label><textarea class="form-control" id="contacto-mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea></div>
+        <div class="col-12"><button class="btn btn-primary-custom" type="submit">Enviar mensaje →</button><p class="form-message" id="mensaje-contacto" role="status"></p></div>
+      </div></form></div>
+    </div></div></section>
+  </main>
+  <footer class="footer"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"><a class="footer-brand" href="#inicio">✦ Dulce Encanto</a><p>Hecho con cariño para los amantes de los alfajores.</p><span>© 2026 Dulce Encanto</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

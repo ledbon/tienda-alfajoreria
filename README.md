@@ -1,49 +1,39 @@
+# Dulce Encanto - Tienda Web de Alfajorería
 
-# Tienda Web de Alfajorería
+Sitio web académico de una alfajorería. Permite consultar un menú de productos, armar un carrito, confirmar pedidos de demostración y acumular sellos para canjear cupones.
 
-## Descripción del proyecto
+## Tecnologías
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5.3.3
 
-El proyecto consiste en desarrollar una tienda web de una alfajorería,
-donde los clientes puedan consultar diferentes variedades de alfajores,
-agregarlos a un carrito de compras y realizar sus pedidos.
+## Archivos
+- `index.html`: estructura y contenido de la tienda.
+- `estilos.css`: diseño visual y adaptación a celulares.
+- `main.js`: catálogo, carrito, validación de formularios, sellos y cupones.
 
-Además, el sistema contará con un programa de fidelización mediante
-sellos digitales que podrán acumularse con las compras y canjearse
-por cupones de descuento.
+## Funcionalidades
+- Catálogo de cuatro variedades de alfajores con precios.
+- Agregar productos, aumentar o reducir cantidades y eliminar productos.
+- Cálculo automático de subtotal, descuento y total.
+- Validación de los datos antes de confirmar un pedido.
+- Un sello por cada alfajor comprado.
+- Canje de ocho sellos por un cupón del 10%.
+- Aplicación de cupones disponibles al carrito.
+- Formulario de contacto con validación básica.
 
-## Objetivo
+## Cómo ejecutar el proyecto
+1. Descarga o clona este repositorio.
+2. Abre la carpeta del proyecto.
+3. Abre `index.html` en un navegador.
+4. Se requiere conexión a internet para cargar Bootstrap y las fuentes externas.
 
-Facilitar los pedidos de alfajores por internet y motivar a los clientes
-a probar diferentes variedades mediante un sistema de recompensas.
+## Publicación
+Cuando se active GitHub Pages, agrega aquí la dirección pública del sitio.
 
-## Público objetivo
-
-Jóvenes y adultos interesados en comprar alfajores para consumo personal
-o para regalar, especialmente mediante dispositivos móviles.
-
-## Secciones del sitio web
-
-- Inicio.
-- Menú de alfajores.
-- Mis sellos.
-- Cupones de descuento.
-- Carrito de compras.
-- Contacto.
-
-## Tecnologías utilizadas
-
-- HTML5.
-- CSS3.
-- JavaScript.
-- Bootstrap 5.3.3.
-
-## Estructura del proyecto
-
-- index.html: estructura principal de la página.
-- estilos.css: diseño y presentación visual.
-- main.js: funcionalidades e interacciones del sitio.
-- README.md: documentación del proyecto.
+## Consideraciones
+Este proyecto es una demostración académica. No procesa pagos reales ni envía pedidos a un servidor. Los datos del carrito, sellos y cupones se mantienen mientras la página está abierta y se reinician al recargarla.
 
 ## Autor
-
-Nombre: Agreda Sanchez Emiliano Ivanof
+Agreda Sanchez Emiliano Ivanof
